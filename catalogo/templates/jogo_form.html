@@ -1,16 +1,18 @@
 {% load static %}
+
 <!DOCTYPE html>
+
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ titulo_pagina }}</title>
-    <link rel="stylesheet" href="{% static 'agenda/style.css' %}">
+    <link rel="stylesheet" href="{% static 'catalogo/style.css' %}">
 </head>
 <body>
     <div class="container">
         <h1>{{ titulo_pagina }}</h1>
-        <form method="post" class="form-container">
+        <form method="POST" class="form-container">
             {% csrf_token %}
             {% for field in form %}
                 <div class="form-field-container">
@@ -18,8 +20,8 @@
                     {{ field }}
                 </div>
             {% endfor %}
-            <button type="submit">Salvar Contato</button>
-            <a href="{% url 'agenda:contato_lista' %}" class="back-link">Cancelar</a>
+            <button type="submit">Salvar Jogo</button>
+            <a href="{% url 'catalogo:jogo_lista' %}" class="back-link">Cancelar</a>
         </form>
     </div>
 </body>
